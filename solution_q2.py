@@ -59,6 +59,36 @@ def inference (X1, X2):
     return { 1: prob1 , 0: prob0}
 
 #2.2.2 
+
 lookup_table = {}
 
+for X1, X2 in test_data[["glucose", "bloodpressure"]].values:
+    lookup_table[(X1, X2)] = inference(X1, X2)
 
+#2.3.1 : predictions
+
+predictions_list = []
+    for X1, X2 in test_data[["glucose", "bloodpressure"]].values:
+
+        p1= lookup_table[X1,X2][1]
+        p0= lookup_table[X1,X2][0]
+
+        if p1 > p0:
+            prediction = 1
+        else:
+            prediction = 0
+        predictions_list.append(prediction)
+
+# 2.3.2 compute the number of correct predictions 
+correct_predictions= 0
+i = 0
+for X1, X2, Y in test_data[["glucose", "bloodpressure", "diabetes"]].values:
+    actualY= Y
+    predictedY = predictions_list[i]
+
+    if predictedY == actualY:
+        correct_predictions+=1
+
+    i+=1
+
+accuracy =  correct_predictions / len(test_data)
