@@ -22,7 +22,7 @@ P_Y = {
 P_X1_Given_Y = {} 
 
 for Y in [1,0]:
-    for X1 in train_data["glucose"].unique():
+    for X1 in data["glucose"].unique():
         prob = ((train_data["glucose"]==X1) & (train_data["diabetes"] == Y)).sum() / (P_Y[Y] * len(train_data))
 
         P_X1_Given_Y[(X1,Y)] = prob 
@@ -34,7 +34,7 @@ for Y in [1,0]:
 P_X2_Given_Y = {} 
 
 for Y in [1,0]:
-    for X2 in train_data["bloodpressure"].unique():
+    for X2 in data["bloodpressure"].unique():
         prob = ((train_data["bloodpressure"]==X2) & (train_data["diabetes"] == Y)).sum() / (P_Y[Y] * len(train_data))
 
         P_X2_Given_Y[(X2,Y)] = prob 
@@ -53,6 +53,9 @@ def inference (X1, X2):
     #normalize so when added = 1 
 
     total = prob1 + prob0
+    if total == 0:
+        return {1: P_Y[1], 0: P_Y[0]}
+
     prob1 = prob1/total
     prob0 = prob0/total
 
@@ -61,23 +64,22 @@ def inference (X1, X2):
 #2.2.2 
 
 lookup_table = {}
-
 for X1, X2 in test_data[["glucose", "bloodpressure"]].values:
     lookup_table[(X1, X2)] = inference(X1, X2)
 
 #2.3.1 : predictions
 
 predictions_list = []
-    for X1, X2 in test_data[["glucose", "bloodpressure"]].values:
+for X1, X2 in test_data[["glucose", "bloodpressure"]].values:
 
-        p1= lookup_table[X1,X2][1]
-        p0= lookup_table[X1,X2][0]
+    p1= lookup_table[X1,X2][1]
+    p0= lookup_table[X1,X2][0]
 
-        if p1 > p0:
-            prediction = 1
-        else:
-            prediction = 0
-        predictions_list.append(prediction)
+    if p1 > p0:
+        prediction = 1
+    else:
+        prediction = 0
+    predictions_list.append(prediction)
 
 # 2.3.2 compute the number of correct predictions 
 correct_predictions= 0
@@ -92,3 +94,6 @@ for X1, X2, Y in test_data[["glucose", "bloodpressure", "diabetes"]].values:
     i+=1
 
 accuracy =  correct_predictions / len(test_data)
+
+
+print("Accuracy:", accuracy)
