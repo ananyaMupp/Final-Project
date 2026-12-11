@@ -49,7 +49,7 @@ P_M = {
 }
 
 
-#We are carrying out variable elimination and we need to eliminate 3 variables (E,A,M)
+#We are carrying out variable elimination and we need to eliminate 3 variables (E,A,M) in order to get P(B|J=+j)
 
 #First lets eliminate E and E is in P(E) and P(A|B,E)
 # P(A|B) = SUM over E ( P(E=TRUE)P(A|B, E=TRUE) + P(E=FALSE)P(A|B,E=FALSE))
