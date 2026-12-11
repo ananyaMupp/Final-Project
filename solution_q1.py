@@ -1,5 +1,5 @@
 
-# Data from the document will not be usinf this 
+# Data from the document
 P_B = { True: 0.001, False: 0.999}
 
 P_E = {True: 0.002, False: 0.998}
@@ -49,6 +49,7 @@ P_M = {
 }
 
 
+#We are carrying out variable elimination and we need to eliminate 3 variables (E,A,M)
 
 #First lets eliminate E and E is in P(E) and P(A|B,E)
 # P(A|B) = SUM over E ( P(E=TRUE)P(A|B, E=TRUE) + P(E=FALSE)P(A|B,E=FALSE))
