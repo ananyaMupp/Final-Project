@@ -96,3 +96,12 @@ answer = {
 }
 
 print(answer)
+
+
+#Print the final answer P(B|J=+j)
+
+print("The final answer for P(B|J=+j)")
+
+print("B = True:", answer[True])
+print("B = False:", answer[False])
+

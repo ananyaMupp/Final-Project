@@ -7,7 +7,6 @@ train_data, test_data = train_test_split(data, test_size=0.30, random_state=42, 
 
 #2.1.1 : Calculate P(y)
 
-
 P_Y = {
 
     1: (train_data["diabetes"] == 1).sum() / len(train_data),
